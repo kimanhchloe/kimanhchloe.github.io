@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim-Anh Le | Mathematical finance and economic theory</title>
+<meta name="description" content="Kim-Anh Le, researcher in mathematical finance, stochastic optimal control and general equilibrium theory. Papers, working papers and latest research updates.">
+<meta property="og:title" content="Kim-Anh Le | Mathematical finance and economic theory">
+<meta property="og:description" content="Papers, working papers and latest research updates in mathematical finance, stochastic control and general equilibrium theory.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimanhchloe.github.io/">
+<meta name="theme-color" content="#18221F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318221F'/%3E%3Cpath d='M8 40 L16 36 L22 39 L28 30 L30 30 L30 18 L36 22 L42 16 L48 21 L56 14' fill='none' stroke='%23E9CF73' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='18' r='4' fill='%23E79C8E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #18221F;
+    --slate-raised: #1F2B28;
+    --rule: #33423E;
+    --chalk: #ECEAE2;
+    --dust: #A3ADA8;
+    --yellow: #E9CF73;
+    --blue: #93B9DC;
+    --rose: #E79C8E;
+    --serif: "STIX Two Text", "STIX Two", "Cambria Math", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --measure: 40rem;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--slate);
+    color: var(--chalk);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--yellow); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+  .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--yellow); color: var(--slate); padding: 0.5rem 1rem; z-index: 10; }
+  .skip:focus { left: 0.5rem; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(24, 34, 31, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header .inner {
+    max-width: 76rem; margin: 0 auto; padding: 0.85rem var(--gutter);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .wordmark { font-family: var(--serif); font-size: 1.25rem; color: var(--chalk); text-decoration: none; }
+  .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); flex-wrap: wrap; }
+  .site-header nav a { color: var(--dust); text-decoration: none; font-size: 0.95rem; }
+  .site-header nav a:hover { color: var(--chalk); }
+
+  /* Hero */
+  .hero {
+    max-width: 76rem; margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(3rem, 7.2vw, 5.75rem); line-height: 0.98; letter-spacing: -0.015em;
+    margin: 0 0 1.5rem;
+  }
+  .hero .field {
+    font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.35;
+    color: var(--chalk); margin: 0 0 1.25rem; max-width: 26ch;
+  }
+  .hero .intro { color: var(--dust); margin: 0 0 2rem; max-width: 36rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; font: 500 0.98rem/1 var(--sans); padding: 0.85rem 1.25rem; border-radius: 999px;
+    text-decoration: none; border: 1px solid var(--yellow);
+  }
+  .btn-primary { background: var(--yellow); color: var(--slate); }
+  .btn-primary:hover { background: #F2DC8E; }
+  .btn-ghost { color: var(--chalk); border-color: var(--rule); }
+  .btn-ghost:hover { border-color: var(--chalk); }
+
+  .figure { margin: 0; }
+  .figure canvas { display: block; width: 100%; height: clamp(280px, 38vw, 470px); }
+  .figure figcaption {
+    margin-top: 0.9rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+    color: var(--dust); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 0.8rem;
+  }
+  .figure .eq { font-family: var(--serif); font-size: 1.05rem; color: var(--chalk); }
+  .figure .eq i { font-style: italic; }
+  .resample {
+    font: 500 0.9rem/1 var(--sans); color: var(--yellow); background: none; border: 1px solid var(--rule);
+    border-radius: 999px; padding: 0.55rem 0.95rem; cursor: pointer;
+  }
+  .resample:hover { border-color: var(--yellow); }
+  .figure .note { flex-basis: 100%; margin: 0; }
+
+  /* Sections */
+  main section {
+    max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+    border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem);
+    scroll-margin-top: 3.5rem;
+  }
+  main section > h2 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.15;
+    margin: 0; align-self: start; position: sticky; top: 5rem;
+  }
+  .section-body { max-width: 46rem; }
+  .lede { color: var(--dust); margin: 0 0 2.25rem; max-width: var(--measure); }
+
+  /* Updates timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6.25rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--rule); }
+  .timeline li { display: grid; grid-template-columns: 5.25rem 1fr; gap: 2rem; padding: 0 0 1.75rem; position: relative; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: calc(6.25rem - 4px); top: 0.55rem; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--slate); border: 1.5px solid var(--dust);
+  }
+  .timeline li.paper::before { background: var(--yellow); border-color: var(--yellow); }
+  .timeline time { color: var(--dust); font-size: 0.95rem; font-variant-numeric: tabular-nums; padding-top: 0.05rem; }
+  .timeline p { margin: 0; max-width: var(--measure); }
+  .timeline cite { font-family: var(--serif); font-style: italic; font-size: 1.08em; }
+
+  /* Research */
+  .interests { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 2.75rem; padding: 0; }
+  .interests li { border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.92rem; color: var(--chalk); }
+
+  .paper-list { list-style: none; margin: 0; padding: 0; }
+  .paper { padding: 1.9rem 0; border-top: 1px solid var(--rule); }
+  .paper:first-child { border-top: 0; padding-top: 0; }
+  .status { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.6rem; font-size: 0.92rem; color: var(--dust); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .status.published::before { background: var(--yellow); }
+  .status.working::before { background: var(--blue); }
+  .status.progress::before { border: 1.5px solid var(--rose); width: 9px; height: 9px; }
+  .paper h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2.2vw, 1.55rem); line-height: 1.25; margin: 0 0 0.5rem; }
+  .paper h3 a { color: var(--chalk); text-decoration: none; }
+  .paper h3 a:hover { color: var(--yellow); }
+  .authors { margin: 0 0 0.85rem; color: var(--dust); font-size: 0.97rem; }
+  .authors strong { color: var(--chalk); font-weight: 500; }
+  .summary { margin: 0 0 0.9rem; max-width: var(--measure); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .keywords { color: var(--dust); font-size: 0.9rem; margin: 0 0 0.9rem; }
+
+  /* About */
+  .bio p { margin: 0 0 1.1rem; max-width: var(--measure); }
+  .cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 2.75rem; }
+  .cv-grid h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 0 0 1rem; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries li { margin: 0 0 1.1rem; }
+  .entries .what { display: block; color: var(--chalk); }
+  .entries .where { display: block; color: var(--dust); font-size: 0.94rem; }
+  .entries .when { color: var(--dust); font-size: 0.94rem; font-variant-numeric: tabular-nums; }
+
+  /* Contact */
+  .mail { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.2; display: inline-block; margin: 0 0 1.75rem; word-break: break-word; }
+  .elsewhere { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; }
+
+  footer { max-width: 76rem; margin: 0 auto; padding: 2rem var(--gutter) 3rem; border-top: 1px solid var(--rule); color: var(--dust); font-size: 0.9rem; }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; }
+    main section { grid-template-columns: 1fr; }
+    main section > h2 { position: static; }
+    .cv-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .timeline::before { left: 0.25rem; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.15rem; padding-left: 1.5rem; }
+    .timeline li::before { left: calc(0.25rem - 4px); }
+    .site-header .inner { flex-direction: column; gap: 0.35rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="#top">Kim-Anh Le</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="files/CV.pdf">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div>
+      <h1>Kim-Anh Le</h1>
+      <p class="field">Mathematical finance, stochastic control and general equilibrium theory</p>
+      <p class="intro">I study how economies and investors behave when markets are imperfect: externalities, habit formation, wariness and mispriced assets. My tools are dynamic optimization, stochastic control and differential topology. I&rsquo;m based in Hanoi.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#research">See my research</a>
+        <a class="btn btn-ghost" href="files/CV.pdf">Download CV (PDF)</a>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <canvas id="paths" role="img" aria-label="Simulated sample paths of a jump-diffusion process: several random paths spread out from a common starting point over time, with occasional sudden jumps marked in pink."></canvas>
+      <figcaption>
+        <span class="eq"><i>dS</i><sub><i>t</i></sub> = <i>&mu;S</i><sub><i>t</i></sub><i>dt</i> + <i>&sigma;S</i><sub><i>t</i></sub><i>dW</i><sub><i>t</i></sub> + <i>S</i><sub><i>t</i>&minus;</sub><i>dJ</i><sub><i>t</i></sub></span>
+        <button class="resample" type="button" id="resample">Draw new paths</button>
+        <p class="note">Simulated price paths of a jump-diffusion, the process behind my current project on habit formation and mispricing. Jumps are marked in pink.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- LATEST UPDATES
+       To add an update: copy one <li>...</li> block, paste it at the top of the list and edit the date and text.
+       Use class="paper" for paper news (yellow dot). -->
+  <section id="updates" aria-labelledby="updates-title">
+    <h2 id="updates-title">Latest updates</h2>
+    <div class="section-body">
+      <ol class="timeline">
+        <li class="paper">
+          <time datetime="2025">2025</time>
+          <p>Published <cite>Does FinTech curb bank risk-taking? Insights from an emerging economy</cite> in <em>Finance Research Letters</em>, vol. 86, with Xuan Thanh Ngo, Thanh Trung Nguyen and Khoa Dang Nguyen. <a href="https://doi.org/10.1016/j.frl.2025.108722">Read the paper</a></p>
+        </li>
+        <li class="paper">
+          <time datetime="2025-10">Oct 2025</time>
+          <p>Started a sole-authored project on optimal consumption and investment with habit formation under mispricing and jump diffusion.</p>
+        </li>
+        <li>
+          <time datetime="2025-07">Jul 2025</time>
+          <p>Joined Vietnam Maritime Commercial Joint Stock Bank (MSB) in Hanoi as a Risk Modelling Associate.</p>
+        </li>
+        <li>
+          <time datetime="2025-06">Jun 2025</time>
+          <p>Completed two years as a research assistant at the Quantitative Resources for Economic and Financial Modeling Lab, working with Dr. Van-Quy Nguyen.</p>
+        </li>
+        <li>
+          <time datetime="2025-02">Feb 2025</time>
+          <p>Graduated in Mathematical Economics from National Economics University with High Distinction. My thesis on optimal taxation of polluting fuels in general equilibrium received 9.8/10.</p>
+        </li>
+        <li>
+          <time datetime="2024">2024</time>
+          <p>Third Prize in Calculus at the Vietnamese Mathematical Olympiad for Undergraduates, for the second year in a row.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RESEARCH
+       To add a paper: copy one <li class="paper">...</li> block.
+       Status classes: "published" (yellow), "working" (blue), "progress" (pink ring). -->
+  <section id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Research</h2>
+    <div class="section-body">
+      <p class="lede">My work follows two lines: structural general equilibrium theory, and continuous-time asset pricing. In both I model economic dynamics under structural, behavioral and informational frictions.</p>
+      <ul class="interests" aria-label="Research interests">
+        <li>Mathematical finance</li>
+        <li>Stochastic optimal control</li>
+        <li>General equilibrium theory</li>
+        <li>Overlapping generations models</li>
+        <li>Jump-diffusion models</li>
+      </ul>
+
+      <ol class="paper-list">
+        <li class="paper">
+          <p class="status published">Published in Finance Research Letters, 2025</p>
+          <h3><a href="https://doi.org/10.1016/j.frl.2025.108722">Does FinTech curb bank risk-taking? Insights from an emerging economy</a></h3>
+          <p class="authors">Xuan Thanh Ngo, <strong>Kim-Anh Le</strong>, Thanh Trung Nguyen and Khoa Dang Nguyen</p>
+          <p class="summary">We build a text-based FinTech index for Vietnamese commercial banks over 2013&ndash;2022 and estimate its effect with two-step system GMM. FinTech development lowers bank risk-taking, mainly by improving cost efficiency, and the effect is strongest for small and mid-sized banks.</p>
+          <p class="keywords">Finance Research Letters 86, article 108722</p>
+          <ul class="links">
+            <li><a href="https://doi.org/10.1016/j.frl.2025.108722">Journal version (DOI)</a></li>
+          </ul>
+        </li>
+
+        <li class="paper">
+          <p class="status working">Working paper</p>
+          <h3>Wariness, Bequests, and Capital Accumulation in an Overlapping Generations Economy</h3>
+          <p class="authors">Van-Quy Nguyen and <strong>Kim-Anh Le</strong></p>
+          <p class="summary">How wary household preferences and the bequest motive shape capital accumulation in an overlapping generations economy.</p>
+        </li>
+
+        <li class="paper">
+          <p class="status progress">Work in progress</p>
+          <h3>Existence and Regularity of Competitive Equilibria in Economies with Externalities</h3>
+          <p class="authors"><a href="https://sites.google.com/view/vanquy93/home">Van-Quy Nguyen</a> and <strong>Kim-Anh Le</strong></p>
+          <p class="summary">A general equilibrium framework for pure exchange economies with many consumers and commodities, where consumption and wealth externalities are non-separable. We prove global existence of competitive equilibria with a multidimensional homotopy deformation, and generic regularity with the Transversality Theorem and the Regular Value Theorem.</p>
+          <p class="keywords">General equilibrium, differential topology, homotopy, externalities</p>
+          <ul class="links">
+            <li><a href="files/equilibrium_externalities_draft.pdf">Draft (PDF)</a></li>
+            <li><a href="files/equilibrium_externalities_slides.pdf">Slides (PDF)</a></li>
+          </ul>
+        </li>
+
+        <li class="paper">
+          <p class="status progress">Work in progress</p>
+          <h3>Optimal Consumption and Investment Strategies with Habit Formation under Mispricing and Jump Diffusion</h3>
+          <p class="authors"><strong>Kim-Anh Le</strong></p>
+          <p class="summary">A continuous-time consumption and portfolio problem for an investor with habit-forming preferences, when assets can be mispriced and prices follow jump-diffusions like the ones simulated at the top of this page.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="section-body">
+      <div class="bio">
+        <p>I&rsquo;m a Risk Modelling Associate at MSB in Hanoi, and I keep an independent research agenda in mathematical finance and economic theory. Before joining the bank I spent two years as a research assistant at the Quantitative Resources for Economic and Financial Modeling Lab at National Economics University, supervised by Dr. Van-Quy Nguyen.</p>
+        <p>I trained as a mathematician first: I specialised in mathematics at Lam Son High School for the Gifted, then studied Mathematical Economics at National Economics University, where I graduated with High Distinction.</p>
+      </div>
+
+      <div class="cv-grid">
+        <div>
+          <h3>Experience</h3>
+          <ul class="entries">
+            <li><span class="what">Risk Modelling Associate (Dev)</span><span class="where">Vietnam Maritime Commercial Joint Stock Bank (MSB), Hanoi</span><span class="when">Jul 2025 to present</span></li>
+            <li><span class="what">Research Assistant</span><span class="where">Quantitative Resources for Economic and Financial Modeling Lab, NEU</span><span class="when">Aug 2023 to Jun 2025</span></li>
+            <li><span class="what">Credit Risk Consultant Intern</span><span class="where">EY Consulting Vietnam. Developed a quantitative ESG assessment methodology.</span><span class="when">Jun to Sep 2024</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul class="entries">
+            <li><span class="what">BSc in Mathematical Economics, High Distinction</span><span class="where">National Economics University, Hanoi. GPA 3.65/4.0. Thesis: Analysis of Optimal Tax Implementation on Polluting Fuels in General Equilibrium (9.8/10).</span><span class="when">2021 to 2025</span></li>
+            <li><span class="what">Mathematics specialisation</span><span class="where">Lam Son High School for the Gifted, Thanh Hoa</span><span class="when">2018 to 2021</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Honours</h3>
+          <ul class="entries">
+            <li><span class="what">Third Prize in Calculus (Category A)</span><span class="where">Vietnamese Mathematical Olympiad for Undergraduates, Vietnam Mathematical Society</span><span class="when">2023 and 2024</span></li>
+            <li><span class="what">Academic Excellence University Scholarship, three times</span><span class="where">Top 5 Mathematical Economics students, NEU</span><span class="when">Fall 2023, Spring 2024, Fall 2024</span></li>
+            <li><span class="what">President&rsquo;s Certificate of Honors for national awards</span><span class="where">National Economics University</span><span class="when">2024</span></li>
+            <li><span class="what">Certificate of Merit for Academic Research Achievements</span><span class="where">Dean of Mathematical Economics, NEU</span><span class="when">2023</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <ul class="entries">
+            <li><span class="what">Python, R, MATLAB</span><span class="where">NumPy, SciPy, pandas, scikit-learn, PyTorch, statsmodels, Matplotlib</span></li>
+            <li><span class="what">LaTeX and SQL</span></li>
+            <li><span class="what">English</span><span class="where">IELTS 7.0</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <div class="section-body">
+      <p class="lede">I&rsquo;m always glad to hear from people about research, mathematical finance or a possible collaboration.</p>
+      <a class="mail" href="mailto:anhlkchloe@gmail.com">anhlkchloe@gmail.com</a>
+      <ul class="elsewhere">
+        <li><a href="https://orcid.org/0009-0000-4038-3753">ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/kim-anh-le-59930422a">LinkedIn</a></li>
+        <li><a href="https://github.com/kimanhchloe">GitHub</a></li>
+        <li><a href="files/CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Kim-Anh Le. Last updated December 2026.</p>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('paths');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var css = getComputedStyle(document.documentElement);
+  var C = {
+    chalk: css.getPropertyValue('--chalk').trim() || '#ECEAE2',
+    dust: css.getPropertyValue('--dust').trim() || '#A3ADA8',
+    rule: css.getPropertyValue('--rule').trim() || '#33423E',
+    yellow: css.getPropertyValue('--yellow').trim() || '#E9CF73',
+    rose: css.getPropertyValue('--rose').trim() || '#E79C8E',
+    blue: css.getPropertyValue('--blue').trim() || '#93B9DC'
+  };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = 16, STEPS = 260, paths = [], hi = 0, shown = STEPS, raf = null;
+
+  function randn() {
+    var u = 0, v = 0;
+    while (!u) u = Math.random();
+    while (!v) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  // Merton jump-diffusion for log-price: drift + Brownian part + compound Poisson jumps
+  function simulate() {
+    var dt = 1 / STEPS, mu = 0.05, sigma = 0.24, lambda = 2.2, muJ = -0.05, sJ = 0.13;
+    var counts = [];
+    paths = [];
+    for (var p = 0; p < N; p++) {
+      var x = 0, pts = [{ v: 0, jump: false }], jumps = 0;
+      for (var i = 1; i <= STEPS; i++) {
+        x += (mu - 0.5 * sigma * sigma) * dt + sigma * Math.sqrt(dt) * randn();
+        var jumped = false;
+        if (Math.random() < lambda * dt) { x += muJ + sJ * randn(); jumped = true; jumps++; }
+        pts.push({ v: x, jump: jumped });
+      }
+      paths.push(pts);
+      counts.push(jumps);
+    }
+    // highlight a typical path that still shows a few jumps: closest to the median end value among paths with 2+ jumps
+    var ends = paths.map(function (q) { return q[STEPS].v; }).slice().sort(function (a, b) { return a - b; });
+    var median = ends[Math.floor(N / 2)], bestD = Infinity, minJ = Math.max.apply(null, counts) >= 2 ? 2 : 0;
+    hi = 0;
+    paths.forEach(function (q, k) {
+      var d = Math.abs(q[STEPS].v - median);
+      if (counts[k] >= minJ && d < bestD) { bestD = d; hi = k; }
+    });
+  }
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(upto) {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var padL = 34, padR = 14, padT = 18, padB = 30;
+    var min = Infinity, max = -Infinity;
+    paths.forEach(function (pts) { pts.forEach(function (q) { if (q.v < min) min = q.v; if (q.v > max) max = q.v; }); });
+    var span = Math.max(max - min, 0.2);
+    min -= span * 0.08; max += span * 0.08;
+    function X(i) { return padL + (w - padL - padR) * (i / STEPS); }
+    function Y(v) { return padT + (h - padT - padB) * (1 - (v - min) / (max - min)); }
+
+    ctx.clearRect(0, 0, w, h);
+
+    // faint grid
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    for (var g = 1; g < 4; g++) { var gx = padL + (w - padL - padR) * g / 4; ctx.moveTo(gx + 0.5, padT); ctx.lineTo(gx + 0.5, h - padB); }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // axes
+    ctx.strokeStyle = C.dust; ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    ctx.moveTo(padL + 0.5, padT); ctx.lineTo(padL + 0.5, h - padB + 0.5); ctx.lineTo(w - padR, h - padB + 0.5);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = C.dust;
+    ctx.font = 'italic 15px "STIX Two Text", Georgia, serif';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('log S', 2, padT + 4);
+    ctx.fillText('t', padL + (w - padL - padR) / 2 - 3, h - padB + 22);
+    ctx.font = '13px "STIX Two Text", Georgia, serif';
+    ctx.fillText('0', padL - 4, h - padB + 20);
+    ctx.fillText('T', w - padR - 5, h - padB + 20);
+
+    // starting level
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = C.dust; ctx.globalAlpha = 0.35;
+    ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(w - padR, Y(0)); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+    function path(pts, color, alpha, width) {
+      ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(X(0), Y(pts[0].v));
+      for (var i = 1; i <= upto; i++) {
+        if (pts[i].jump) { ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(i), Y(pts[i].v)); }
+        else ctx.lineTo(X(i), Y(pts[i].v));
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    function jumps(pts, alpha, r) {
+      for (var i = 1; i <= upto; i++) {
+        if (!pts[i].jump) continue;
+        ctx.globalAlpha = alpha * 0.55; ctx.strokeStyle = C.rose; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(X(i), Y(pts[i - 1].v)); ctx.lineTo(X(i), Y(pts[i].v)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = alpha; ctx.fillStyle = C.rose;
+        ctx.beginPath(); ctx.arc(X(i), Y(pts[i].v), r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    paths.forEach(function (pts, p) { if (p !== hi) path(pts, p % 3 === 0 ? C.blue : C.chalk, 0.26, 1.1); });
+    paths.forEach(function (pts, p) { if (p !== hi) jumps(pts, 0.5, 2); });
+    path(paths[hi], C.yellow, 1, 2);
+    jumps(paths[hi], 1, 3.2);
+  }
+
+  function animate() {
+    if (raf) cancelAnimationFrame(raf);
+    if (reduce) { shown = STEPS; draw(shown); return; }
+    var start = null, dur = 2200;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var k = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - k, 3);
+      shown = Math.max(1, Math.round(eased * STEPS));
+      draw(shown);
+      if (k < 1) raf = requestAnimationFrame(frame); else raf = null;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() { size(); simulate(); animate(); }
+
+  document.getElementById('resample').addEventListener('click', function () { simulate(); animate(); });
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { size(); draw(shown); }, 120);
+  });
+
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(start); } else { start(); }
+})();
+</script>
+</body>
+</html>
