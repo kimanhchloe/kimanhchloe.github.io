@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kim-Anh Le | Mathematical finance and economic theory</title>
-<meta name="description" content="Kim-Anh Le, researcher in mathematical finance, stochastic optimal control and general equilibrium theory. Papers, working papers and latest research updates.">
+<meta name="description" content="Kim-Anh Le, researcher in mathematical finance: optimal control and portfolio optimization, non-smooth preferences in risk-sharing markets, ambiguity and incomplete markets. Papers, working papers and latest updates.">
 <meta property="og:title" content="Kim-Anh Le | Mathematical finance and economic theory">
-<meta property="og:description" content="Papers, working papers and latest research updates in mathematical finance, stochastic control and general equilibrium theory.">
+<meta property="og:description" content="Papers, working papers and latest updates on optimal control, non-smooth preferences and incomplete markets.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimanhchloe.github.io/">
 <meta name="theme-color" content="#18221F">
@@ -74,16 +74,20 @@
     padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(3rem, 6vw, 5rem);
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
   }
+  .hero .byline { margin: 0 0 2rem; }
+  .nowrap { white-space: nowrap; }
   .hero h1 {
     font-family: var(--serif); font-weight: 500;
-    font-size: clamp(3rem, 7.2vw, 5.75rem); line-height: 0.98; letter-spacing: -0.015em;
-    margin: 0 0 1.5rem;
+    font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.15;
+    margin: 0;
   }
-  .hero .field {
-    font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.35;
-    color: var(--chalk); margin: 0 0 1.25rem; max-width: 26ch;
+  .hero .role { margin: 0.15rem 0 0; color: var(--dust); font-size: 0.97rem; }
+  .hero .statement {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.16; letter-spacing: -0.005em;
+    margin: 0 0 1.4rem; max-width: 21ch;
   }
-  .hero .intro { color: var(--dust); margin: 0 0 2rem; max-width: 36rem; }
+  .hero .intro { color: var(--dust); margin: 0 0 2rem; max-width: 34rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn {
     display: inline-block; font: 500 0.98rem/1 var(--sans); padding: 0.85rem 1.25rem; border-radius: 999px;
@@ -209,9 +213,12 @@
 <main id="main">
   <div class="hero" id="top">
     <div>
-      <h1>Kim-Anh Le</h1>
-      <p class="field">Mathematical finance, stochastic control and general equilibrium theory</p>
-      <p class="intro">I study how economies and investors behave when markets are imperfect: externalities, habit formation, wariness and mispriced assets. My tools are dynamic optimization, stochastic control and differential topology. I&rsquo;m based in Hanoi.</p>
+      <div class="byline">
+        <h1>Kim-Anh Le</h1>
+        <p class="role">Mathematical finance researcher in Hanoi</p>
+      </div>
+      <p class="statement">Optimal control and portfolio choice when preferences are <span class="nowrap">non-smooth</span> and markets are incomplete.</p>
+      <p class="intro">I study how wary or habit-forming households save, invest and share risk when markets have jumps, externalities or missing insurance. My tools are stochastic calculus for jump-diffusions, convex duality and differential topology.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#research">See my research</a>
         <a class="btn btn-ghost" href="files/CV.pdf">Download CV (PDF)</a>
@@ -223,7 +230,7 @@
       <figcaption>
         <span class="eq"><i>dS</i><sub><i>t</i></sub> = <i>&mu;S</i><sub><i>t</i></sub><i>dt</i> + <i>&sigma;S</i><sub><i>t</i></sub><i>dW</i><sub><i>t</i></sub> + <i>S</i><sub><i>t</i>&minus;</sub><i>dJ</i><sub><i>t</i></sub></span>
         <button class="resample" type="button" id="resample">Draw new paths</button>
-        <p class="note">Simulated price paths of a jump-diffusion, the process behind my current project on habit formation and mispricing. Jumps are marked in pink.</p>
+        <p class="note">Simulated price paths of a jump-diffusion, the kind of process in my project on habit formation and jump risk. Jumps are marked in pink.</p>
       </figcaption>
     </figure>
   </div>
@@ -236,24 +243,28 @@
     <div class="section-body">
       <ol class="timeline">
         <li class="paper">
-          <time datetime="2025">2025</time>
-          <p>Published <cite>Does FinTech curb bank risk-taking? Insights from an emerging economy</cite> in <em>Finance Research Letters</em>, vol. 86, with Xuan Thanh Ngo, Thanh Trung Nguyen and Khoa Dang Nguyen. <a href="https://doi.org/10.1016/j.frl.2025.108722">Read the paper</a></p>
+          <time datetime="2026-12">Now</time>
+          <p>Preparing <cite>When the Weak Link Is Random: Wariness, Aggregate Risk, and Capital Accumulation</cite>, with Van-Quy Nguyen, for submission to the <em>Journal of Mathematical Economics</em>. <a href="https://drive.google.com/file/d/1fF3JVK8Xwhkjg7DLyy8423Gqbpqgw3zF/view?usp=sharing">Read the working paper</a></p>
+        </li>
+        <li>
+          <time datetime="2025-11">Nov 2025</time>
+          <p>Finished my research-student work at National Economics University: an independent project on habit formation and jump risk, and a bank-level FinTech index built from textual data with Xuan Ngo at the School of Finance and Banking.</p>
         </li>
         <li class="paper">
-          <time datetime="2025-10">Oct 2025</time>
-          <p>Started a sole-authored project on optimal consumption and investment with habit formation under mispricing and jump diffusion.</p>
+          <time datetime="2025">2025</time>
+          <p>Published <cite>Does FinTech curb bank risk-taking? Insights from an emerging economy</cite> in <em>Finance Research Letters</em>, vol. 86, with Xuan Thanh Ngo, Thanh Trung Nguyen and Khoa Dang Nguyen. The project received US$3,600 in research funding from National Economics University for international publication. <a href="https://doi.org/10.1016/j.frl.2025.108722">Read the paper</a></p>
         </li>
         <li>
           <time datetime="2025-07">Jul 2025</time>
-          <p>Joined Vietnam Maritime Commercial Joint Stock Bank (MSB) in Hanoi as a Risk Modelling Associate.</p>
+          <p>Joined Vietnam Maritime Commercial Joint Stock Bank (MSB) in Hanoi as a Risk Modelling Associate, building credit scoring and customer rating models.</p>
         </li>
         <li>
           <time datetime="2025-06">Jun 2025</time>
-          <p>Completed two years as a research assistant at the Quantitative Resources for Economic and Financial Modeling Lab, working with Dr. Van-Quy Nguyen.</p>
+          <p>Completed two years as a research assistant at the Quantitative Resources for Economic and Financial Modeling Laboratory, working with Dr. Van-Quy Nguyen.</p>
         </li>
         <li>
           <time datetime="2025-02">Feb 2025</time>
-          <p>Graduated in Mathematical Economics from National Economics University with High Distinction. My thesis on optimal taxation of polluting fuels in general equilibrium received 9.8/10.</p>
+          <p>Graduated in Mathematical Economics from National Economics University with High Distinction. My thesis, <cite>Analysis of Climate Taxation in General Equilibrium</cite>, received 9.8/10, the top mark in my cohort.</p>
         </li>
         <li>
           <time datetime="2024">2024</time>
@@ -269,13 +280,11 @@
   <section id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research</h2>
     <div class="section-body">
-      <p class="lede">My work follows two lines: structural general equilibrium theory, and continuous-time asset pricing. In both I model economic dynamics under structural, behavioral and informational frictions.</p>
-      <ul class="interests" aria-label="Research interests">
-        <li>Mathematical finance</li>
-        <li>Stochastic optimal control</li>
-        <li>General equilibrium theory</li>
-        <li>Overlapping generations models</li>
-        <li>Jump-diffusion models</li>
+      <p class="lede">I study decisions and equilibria when preferences are not smooth, through wariness or habit formation, and when markets carry jump risk, externalities or missing insurance. My current topics:</p>
+      <ul class="interests" aria-label="Current research topics">
+        <li>Optimal control and portfolio optimization</li>
+        <li>Non-smooth preferences in risk-sharing markets</li>
+        <li>Ambiguity and incomplete markets</li>
       </ul>
 
       <ol class="paper-list">
@@ -283,37 +292,45 @@
           <p class="status published">Published in Finance Research Letters, 2025</p>
           <h3><a href="https://doi.org/10.1016/j.frl.2025.108722">Does FinTech curb bank risk-taking? Insights from an emerging economy</a></h3>
           <p class="authors">Xuan Thanh Ngo, <strong>Kim-Anh Le</strong>, Thanh Trung Nguyen and Khoa Dang Nguyen</p>
-          <p class="summary">We build a text-based FinTech index for Vietnamese commercial banks over 2013&ndash;2022 and estimate its effect with two-step system GMM. FinTech development lowers bank risk-taking, mainly by improving cost efficiency, and the effect is strongest for small and mid-sized banks.</p>
-          <p class="keywords">Finance Research Letters 86, article 108722</p>
+          <p class="summary">We build a bank-level FinTech index for Vietnamese commercial banks from the text of their reports and estimate its effect with two-step system GMM. FinTech development lowers bank risk-taking, mainly by improving cost efficiency, and the effect is strongest for small and mid-sized banks. I developed the text-mining and PCA weighting behind the index and the GMM estimation with its diagnostic and robustness checks.</p>
+          <p class="keywords">Finance Research Letters 86, article 108722. ABDC A-ranked, Scimago Q1, SSCI, impact factor 6.9.</p>
           <ul class="links">
             <li><a href="https://doi.org/10.1016/j.frl.2025.108722">Journal version (DOI)</a></li>
           </ul>
         </li>
 
         <li class="paper">
-          <p class="status working">Working paper</p>
-          <h3>Wariness, Bequests, and Capital Accumulation in an Overlapping Generations Economy</h3>
-          <p class="authors">Van-Quy Nguyen and <strong>Kim-Anh Le</strong></p>
-          <p class="summary">How wary household preferences and the bequest motive shape capital accumulation in an overlapping generations economy.</p>
+          <p class="status working">Working paper, in preparation for submission to the Journal of Mathematical Economics</p>
+          <h3><a href="https://drive.google.com/file/d/1fF3JVK8Xwhkjg7DLyy8423Gqbpqgw3zF/view?usp=sharing">When the Weak Link Is Random: Wariness, Aggregate Risk, and Capital Accumulation</a></h3>
+          <p class="authors"><a href="https://sites.google.com/view/vanquy93/home">Van-Quy Nguyen</a> and <strong>Kim-Anh Le</strong></p>
+          <p class="summary">An overlapping generations economy whose households are wary: they care about the minimum utility along the realized path, so preferences are non-smooth. Under logarithmic preferences we characterize optimal saving explicitly through a weak-link rule, and prove that the stationary distribution of log-capital is unique and globally stable, using iterated random functions and a contraction in the Wasserstein metric. With complete contingent claims, convex duality and KKT methods give unique state-price densities and an optimal non-smooth collar insurance allocation.</p>
+          <p class="keywords">Overlapping generations, wariness, aggregate risk, Wasserstein stability, convex duality</p>
+          <ul class="links">
+            <li><a href="https://drive.google.com/file/d/1fF3JVK8Xwhkjg7DLyy8423Gqbpqgw3zF/view?usp=sharing">Working paper (PDF)</a></li>
+          </ul>
         </li>
 
         <li class="paper">
           <p class="status progress">Work in progress</p>
-          <h3>Existence and Regularity of Competitive Equilibria in Economies with Externalities</h3>
+          <h3><a href="https://drive.google.com/file/d/1GrTdl3CTp2NN2ONHibkZ8DDfQlOdQHvU/view?usp=sharing">Existence and Regularity of Competitive Equilibria in Economies with Externalities</a></h3>
           <p class="authors"><a href="https://sites.google.com/view/vanquy93/home">Van-Quy Nguyen</a> and <strong>Kim-Anh Le</strong></p>
-          <p class="summary">A general equilibrium framework for pure exchange economies with many consumers and commodities, where consumption and wealth externalities are non-separable. We prove global existence of competitive equilibria with a multidimensional homotopy deformation, and generic regularity with the Transversality Theorem and the Regular Value Theorem.</p>
+          <p class="summary">A pure exchange economy with many consumers and goods, where consumption and wealth externalities are non-separable. We prove that competitive equilibria exist with a homotopy argument in a smooth differential-topology framework. The Transversality and Regular Value Theorems then give generic regularity: regular economies form an open, full-measure set, each with finitely many equilibria that depend smoothly on parameters.</p>
           <p class="keywords">General equilibrium, differential topology, homotopy, externalities</p>
           <ul class="links">
-            <li><a href="files/equilibrium_externalities_draft.pdf">Draft (PDF)</a></li>
+            <li><a href="https://drive.google.com/file/d/1GrTdl3CTp2NN2ONHibkZ8DDfQlOdQHvU/view?usp=sharing">Current draft (PDF)</a></li>
             <li><a href="files/equilibrium_externalities_slides.pdf">Slides (PDF)</a></li>
           </ul>
         </li>
 
         <li class="paper">
           <p class="status progress">Work in progress</p>
-          <h3>Optimal Consumption and Investment Strategies with Habit Formation under Mispricing and Jump Diffusion</h3>
+          <h3><a href="https://drive.google.com/file/d/1-UvZmxsjYUgCDRl2Q3K972Iet_Ky5KYX/view?usp=sharing">Habit Formation and Jump Risk: An Endogenous Leverage Constraint on the Habit Surplus</a></h3>
           <p class="authors"><strong>Kim-Anh Le</strong></p>
-          <p class="summary">A continuous-time consumption and portfolio problem for an investor with habit-forming preferences, when assets can be mispriced and prices follow jump-diffusions like the ones simulated at the top of this page.</p>
+          <p class="summary">A finite-horizon consumption and investment problem with addictive habit formation, labor income and jumps that are unbounded in both directions, like the paths simulated at the top of this page. The problem reduces exactly to a one-dimensional Merton-type problem for the habit surplus, and keeping the surplus solvent under such jumps becomes an endogenous no-short, no-leverage constraint. For logarithmic utility with an Ornstein&ndash;Uhlenbeck mispricing signal, the optimal control is explicit and unique, proved through a verification theorem rather than the HJB equation.</p>
+          <p class="keywords">Habit formation, jump-diffusions, portfolio optimization, mispricing</p>
+          <ul class="links">
+            <li><a href="https://drive.google.com/file/d/1-UvZmxsjYUgCDRl2Q3K972Iet_Ky5KYX/view?usp=sharing">Draft (PDF)</a></li>
+          </ul>
         </li>
       </ol>
     </div>
@@ -323,41 +340,44 @@
     <h2 id="about-title">About</h2>
     <div class="section-body">
       <div class="bio">
-        <p>I&rsquo;m a Risk Modelling Associate at MSB in Hanoi, and I keep an independent research agenda in mathematical finance and economic theory. Before joining the bank I spent two years as a research assistant at the Quantitative Resources for Economic and Financial Modeling Lab at National Economics University, supervised by Dr. Van-Quy Nguyen.</p>
-        <p>I trained as a mathematician first: I specialised in mathematics at Lam Son High School for the Gifted, then studied Mathematical Economics at National Economics University, where I graduated with High Distinction.</p>
+        <p>I&rsquo;m a Risk Modelling Associate at MSB in Hanoi, where I develop credit scoring and customer rating models from behavioral, transactional and financial data. Alongside the bank I keep a research agenda in mathematical finance and economic theory.</p>
+        <p>From 2023 to 2025 I was a research assistant at the Quantitative Resources for Economic and Financial Modeling Laboratory, supervised by Dr. Van-Quy Nguyen, working on wary households and on equilibria with externalities. Over the same years I was a research student at National Economics University, on my own project on habit formation and jump risk, and on a FinTech index for banks with Xuan Ngo at the School of Finance and Banking.</p>
       </div>
 
       <div class="cv-grid">
         <div>
           <h3>Experience</h3>
           <ul class="entries">
-            <li><span class="what">Risk Modelling Associate (Dev)</span><span class="where">Vietnam Maritime Commercial Joint Stock Bank (MSB), Hanoi</span><span class="when">Jul 2025 to present</span></li>
-            <li><span class="what">Research Assistant</span><span class="where">Quantitative Resources for Economic and Financial Modeling Lab, NEU</span><span class="when">Aug 2023 to Jun 2025</span></li>
-            <li><span class="what">Credit Risk Consultant Intern</span><span class="where">EY Consulting Vietnam. Developed a quantitative ESG assessment methodology.</span><span class="when">Jun to Sep 2024</span></li>
+            <li><span class="what">Risk Modelling Associate</span><span class="where">Vietnam Maritime Commercial Joint Stock Bank (MSB), Hanoi. Quantitative credit scoring and customer rating frameworks.</span><span class="when">Jul 2025 to present</span></li>
+            <li><span class="what">Research Assistant</span><span class="where">Quantitative Resources for Economic and Financial Modeling Laboratory, Hanoi. Supervisor: Dr. Van-Quy Nguyen.</span><span class="when">Aug 2023 to Jun 2025</span></li>
+            <li><span class="what">Research Student, independent work</span><span class="where">Department of Mathematical Economics, National Economics University</span><span class="when">Oct 2023 to Nov 2025</span></li>
+            <li><span class="what">Research Student</span><span class="where">School of Finance and Banking, National Economics University. Advisor: Xuan Ngo.</span><span class="when">Oct 2023 to Nov 2025</span></li>
+            <li><span class="what">Risk Consultant Intern</span><span class="where">EY Consulting Vietnam. Built a quantitative ESG assessment methodology for corporate risk evaluation.</span><span class="when">Jun to Sep 2024</span></li>
           </ul>
         </div>
         <div>
           <h3>Education</h3>
           <ul class="entries">
-            <li><span class="what">BSc in Mathematical Economics, High Distinction</span><span class="where">National Economics University, Hanoi. GPA 3.65/4.0. Thesis: Analysis of Optimal Tax Implementation on Polluting Fuels in General Equilibrium (9.8/10).</span><span class="when">2021 to 2025</span></li>
-            <li><span class="what">Mathematics specialisation</span><span class="where">Lam Son High School for the Gifted, Thanh Hoa</span><span class="when">2018 to 2021</span></li>
+            <li><span class="what">BSc in Mathematical Economics, High Distinction</span><span class="where">National Economics University, Hanoi. GPA 3.65/4.0 (8.71/10).</span><span class="when">Oct 2021 to Feb 2025</span></li>
+            <li><span class="what">Thesis: Analysis of Climate Taxation in General Equilibrium</span><span class="where">9.8/10, top of the cohort</span></li>
+            <li><span class="what">Selected coursework, all 4.0/4.0</span><span class="where">Calculus 1 and 2, Linear Algebra, Optimization, Econometrics 1 and 2, Time Series Analysis, Macroeconomics II, Multivariate Statistical Analysis, Quantitative Risk Management 1 and 2</span></li>
           </ul>
         </div>
         <div>
           <h3>Honours</h3>
           <ul class="entries">
-            <li><span class="what">Third Prize in Calculus (Category A)</span><span class="where">Vietnamese Mathematical Olympiad for Undergraduates, Vietnam Mathematical Society</span><span class="when">2023 and 2024</span></li>
-            <li><span class="what">Academic Excellence University Scholarship, three times</span><span class="where">Top 5 Mathematical Economics students, NEU</span><span class="when">Fall 2023, Spring 2024, Fall 2024</span></li>
-            <li><span class="what">President&rsquo;s Certificate of Honors for national awards</span><span class="where">National Economics University</span><span class="when">2024</span></li>
-            <li><span class="what">Certificate of Merit for Academic Research Achievements</span><span class="where">Dean of Mathematical Economics, NEU</span><span class="when">2023</span></li>
+            <li><span class="what">Third Prize in Calculus (Category A), twice</span><span class="where">Vietnamese Mathematical Olympiad for Undergraduates, Vietnam Mathematical Society</span><span class="when">2023 and 2024</span></li>
+            <li><span class="what">Academic Excellence University Scholarship, three times</span><span class="where">Top 5% of Mathematical Economics students, National Economics University</span><span class="when">Fall 2023, Spring 2024, Fall 2024</span></li>
+            <li><span class="what">US$3,600 research funding for international publication</span><span class="where">National Economics University, for the Finance Research Letters paper</span></li>
+            <li><span class="what">President&rsquo;s Certificate of Honors</span><span class="where">National Economics University</span><span class="when">2024</span></li>
+            <li><span class="what">Certificate of Merit for Academic Research Achievements</span><span class="where">Dean of the Department of Mathematical Economics</span><span class="when">2023</span></li>
           </ul>
         </div>
         <div>
           <h3>Skills</h3>
           <ul class="entries">
-            <li><span class="what">Python, R, MATLAB</span><span class="where">NumPy, SciPy, pandas, scikit-learn, PyTorch, statsmodels, Matplotlib</span></li>
-            <li><span class="what">LaTeX and SQL</span></li>
-            <li><span class="what">English</span><span class="where">IELTS 7.0</span></li>
+            <li><span class="what">Python, R, MATLAB</span><span class="where">pandas, NumPy, SciPy, scikit-learn, PyTorch, statsmodels, Matplotlib</span></li>
+            <li><span class="what">Languages</span><span class="where">Vietnamese (native), English (C1)</span></li>
           </ul>
         </div>
       </div>
@@ -370,6 +390,7 @@
       <p class="lede">I&rsquo;m always glad to hear from people about research, mathematical finance or a possible collaboration.</p>
       <a class="mail" href="mailto:anhlkchloe@gmail.com">anhlkchloe@gmail.com</a>
       <ul class="elsewhere">
+        <li><a href="https://scholar.google.com/citations?user=KwcQ1PwAAAAJ">Google Scholar</a></li>
         <li><a href="https://orcid.org/0009-0000-4038-3753">ORCID</a></li>
         <li><a href="https://www.linkedin.com/in/kim-anh-le-59930422a">LinkedIn</a></li>
         <li><a href="https://github.com/kimanhchloe">GitHub</a></li>
