@@ -153,9 +153,6 @@ main { flex: 1 0 auto; width: 100%; }
 .topics p { margin: 0; color: var(--dust); }
 
 /* Contact */
-.contact-topics { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.55rem); line-height: 1.3; list-style: none; margin: 0 0 2.25rem; padding: 0; }
-.contact-topics li { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
-.contact-topics li:last-child { border-bottom: 1px solid var(--rule); }
 .elsewhere { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; }
 .mail { margin: 0; font-size: 0.82rem; color: var(--dust); }
 .mail a { color: inherit; }
