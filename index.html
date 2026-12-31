@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kim-Anh Le | Quantitative risk management and mathematical finance</title>
-<meta name="description" content="Research interests of Kim-Anh Le: quantitative risk management and mathematical finance, particularly risk measures for dependent losses, optimal risk sharing and portfolio optimization under uncertainty.">
-<meta property="og:title" content="Kim-Anh Le | Quantitative risk management and mathematical finance">
-<meta property="og:description" content="Research interests of Kim-Anh Le: quantitative risk management and mathematical finance, particularly risk measures for dependent losses, optimal risk sharing and portfolio optimization under uncertainty.">
+<title>Kim-Anh Le</title>
+<meta name="description" content="Homepage of Kim-Anh Le. Research in quantitative risk management and mathematical finance.">
+<meta property="og:title" content="Kim-Anh Le">
+<meta property="og:description" content="Homepage of Kim-Anh Le. Research in quantitative risk management and mathematical finance.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimanhchloe.github.io/">
 <link rel="canonical" href="https://kimanhchloe.github.io/">
-<meta name="theme-color" content="#18221F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318221F'/%3E%3Cpath d='M8 40 L16 36 L22 39 L28 30 L30 30 L30 18 L36 22 L42 16 L48 21 L56 14' fill='none' stroke='%23E9CF73' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='18' r='4' fill='%23E79C8E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M8 44L17 39L23 42L30 33M30 20L37 25L44 17L49 22L56 14' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="style.css?v=2" rel="stylesheet">
 <script>
-/* Links from the old one-page site, such as /#research, go to the new pages */
+/* Old links such as /#research go to the new pages */
 (function () {
   var to = { '#research': 'research.html', '#updates': 'updates.html', '#contact': 'contact.html' }[location.hash];
   if (to) location.replace(to);
@@ -25,70 +24,30 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="inner">
-    <a class="wordmark" href="index.html">Kim-Anh Le</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">About</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="updates.html">Updates</a></li>
-        <li><a href="files/CV.pdf">CV</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<header>
+  <h1 class="name">Kim-Anh Le</h1>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">About</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="updates.html">Updates</a></li>
+      <li><a href="files/CV.pdf">CV</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main id="main">
-  <div class="hero">
-    <div>
-      <div class="byline">
-        <h1>Kim-Anh Le</h1>
-        <p class="role">Quantitative risk management and mathematical finance</p>
-      </div>
-      <p class="statement">I study how to measure risk, share it and invest under it.</p>
-      <p class="intro">My research interests lie in quantitative risk management and mathematical finance, particularly risk measures for dependent losses, optimal risk sharing, and portfolio optimization under uncertainty.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="research.html">See my research</a>
-        <a class="btn btn-ghost" href="files/CV.pdf">Download CV (PDF)</a>
-      </div>
-    </div>
+<main>
+  <p>My research interests are in quantitative risk management and mathematical finance, particularly risk sharing among agents with different attitudes toward downside risk, and portfolio optimization under parameter uncertainty.</p>
 
-    <figure class="figure">
-      <canvas id="paths" role="img" aria-label="Simulated sample paths of a jump-diffusion process: several random paths spread out from a common starting point over time, with occasional sudden jumps marked in pink."></canvas>
-      <figcaption>
-        <span class="eq"><i>dS</i><sub><i>t</i></sub> = <i>&mu;S</i><sub><i>t</i></sub><i>dt</i> + <i>&sigma;S</i><sub><i>t</i></sub><i>dW</i><sub><i>t</i></sub> + <i>S</i><sub><i>t</i>&minus;</sub><i>dJ</i><sub><i>t</i></sub></span>
-        <button class="resample" type="button" id="resample">Draw new paths</button>
-        <p class="note">Simulated price paths of a jump-diffusion, the kind of process in my paper on <a href="research.html#habit">habit formation and jump risk</a>. Jumps are marked in pink.</p>
-      </figcaption>
-    </figure>
-  </div>
+  <p>With Van-Quy Nguyen I am preparing a paper on <a href="research.html#weak-link">saving and risk sharing</a> when some households are wary, meaning that they put extra weight on the worse period of life. I am also working on a <a href="research.html#habit">consumption and investment problem with habit formation</a>, in which the stock price can jump.</p>
 
-  <div class="topics">
-    <h2>Research interests</h2>
-    <ul>
-      <li>
-        <h3>Risk measures for dependent losses</h3>
-        <p>How to quantify the risk of a total loss when the individual losses behind it are not independent.</p>
-      </li>
-      <li>
-        <h3>Optimal risk sharing</h3>
-        <p>How people with different attitudes to risk should divide it. In <a href="research.html#weak-link">work with Van-Quy Nguyen</a>, wary households insure their living standard and ordinary households absorb the risk.</p>
-      </li>
-      <li>
-        <h3>Portfolio optimization under uncertainty</h3>
-        <p>How to consume and invest when prices can jump. In <a href="research.html#habit">my paper on habit formation</a>, jumps of unbounded size rule out short selling and leverage on the habit surplus.</p>
-      </li>
-    </ul>
-  </div>
+  <figure>
+    <img src="paths.svg" width="640" height="290" alt="Line chart of ten simulated stock price paths over 20 years on a log scale. Nine are grey and one is black, with small breaks where the price jumps.">
+    <figcaption>Ten simulated stock price paths with jumps. One is black so that its jumps are easier to see.</figcaption>
+  </figure>
 </main>
 
-<footer>
-  <p>&copy; 2026 Kim-Anh Le. Last updated December 2026.</p>
-</footer>
-<script src="paths.js"></script>
+<footer>Last updated December 2026</footer>
 </body>
 </html>
